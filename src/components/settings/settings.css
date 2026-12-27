@@ -1,0 +1,76 @@
+/* Scoped styles for the native modal slide-over settings drawer */
+
+dialog.ce-settings-drawer {
+  inset: 0;
+  width: min(34rem, 100dvw);
+  max-width: 100dvw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--ce-border-subtle);
+  background: var(--ce-bg-surface);
+  color: var(--ce-ink-primary);
+  overflow: hidden;
+}
+
+dialog.ce-settings-drawer:not([open]) {
+  display: none;
+}
+
+dialog.ce-settings-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.ce-settings-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.ce-settings-drawer::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+progress.ce-progress {
+  width: 100%;
+  height: 0.5rem;
+  border: 1px solid var(--ce-border-subtle);
+  border-radius: 4px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--ce-bg-canvas);
+}
+
+progress.ce-progress::-webkit-progress-bar {
+  background: var(--ce-bg-canvas);
+  border-radius: 3px;
+}
+
+progress.ce-progress::-webkit-progress-value {
+  background: var(--ce-accent);
+  border-radius: 3px;
+}
+
+progress.ce-progress::-moz-progress-bar {
+  background: var(--ce-accent);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.ce-settings-drawer[open] {
+    animation: ce-settings-drawer-in 0.18s ease-out;
+  }
+}
+
+@keyframes ce-settings-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

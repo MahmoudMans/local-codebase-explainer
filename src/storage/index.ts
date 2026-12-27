@@ -1,0 +1,16 @@
+export {
+  REPO_CACHE_DB_NAME,
+  REPO_CACHE_DB_VERSION,
+  REPOS_STORE_NAME,
+  SUMMARIES_STORE_NAME,
+  closeRepoCacheDb,
+  deleteRepoCache,
+  listCachedRepos,
+  loadRepoByFingerprint,
+  loadRepoCache,
+  purgeAllRepoCaches,
+  saveRepoCache,
+  type CachedRepoRecord,
+  type CachedRepoSummary,
+  type SaveRepoCacheInput,
+} from './repoCache';

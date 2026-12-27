@@ -1,0 +1,12 @@
+# Architecture Rules
+
+- **Stack:** `pnpm` (Node 24), Vite, React 19, TypeScript strict (`strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`, `@/* -> src/*`), Tailwind CSS v4 (`@tailwindcss/vite`, `@import "tailwindcss";`, `@custom-variant dark (&:where(.dark, .dark *));`), Zustand, `idb`, `react-resizable-panels`, `lucide-react`, `VITE_BASE_PATH` (default `'/'`).
+- **Verbatim schemas:** Every domain type in `src/types/` (`RepoIndex`, `IndexedFile`, `CodeSymbol`, `DependencyEdge`, `CircularCycle`, `PreScanFinding`, `SubsystemCluster`, `DiagramArtifact`, `DiffImpactReport`, `ReplaySnapshot`) and all 10 read-only tool contracts must match `docs/BLUEPRINT.md` verbatim.
+- **Two module Web Workers only:**
+  1. `analysis.worker.ts`: owns `web-tree-sitter`, AST extraction, import/alias resolution, Tarjan SCC, hub/PageRank scoring, reverse BFS, deterministic Pre-Scan (`SEC-001`–`ARCH-004`), and `@orama/orama`.
+  2. `webllm.worker.ts`: dynamically imported strictly on explicit Mode B WebGPU opt-in.
+- **Lazy `.wasm` grammars:** Copy required `.wasm` binaries into gitignored `public/wasm/` via `scripts/sync-wasm.mjs` (`postinstall`). Resolve URLs through `resolveWasmAssetUrl` using `import.meta.env.BASE_URL`. Load a language grammar only when files matching its extensions are present.
+- **Unified Local LLM Action Envelope:** Both Mode A Ollama and Mode B WebLLM use `{ checklist?, tool?: { name, args }, finalAnswer? }` with schema validation and exactly 1 malformed-JSON repair nudge. Optional native Ollama `tools` toggle may sit behind an explicit setting.
+- **Context Budgets:** Always enforce `MODE_A_BUDGET` (`maxSteps: 10`, `repoMapMaxTokens: 2500`, `maxLinesPerRead: 200`, `maxEvidenceTokens: 12000`, `auditBatchSize: 25`, `diagramRepairRetries: 3`) and `MODE_B_BUDGET` (`5`, `800`, `80`, `3200`, `8`, `2`).
+- **Code Reader:** CodeMirror 6 must stay strictly read-only (`EditorView.editable.of(false)`) with lazy `@codemirror/lang-*` extensions and lightweight shared syntax tokens for hover-peeks and unified patch diffs.
+- **Mermaid Diagrams:** Call `mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' })` once at top level; validate every draft with `mermaid.parse(source, { suppressErrors: true })`; render with `mermaid.render()` and attach delegated click listeners mapped through `DiagramArtifact.nodeBindings`. Always keep a guaranteed-valid AST fallback graph.

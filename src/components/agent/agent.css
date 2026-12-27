@@ -1,0 +1,55 @@
+/* Scoped styles for Agent Workbench disclosures and citation hover peeks */
+
+.ce-trace-details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.ce-trace-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ce-trace-chevron {
+  transition: none;
+  transform: rotate(-90deg);
+}
+
+.ce-trace-details[open] > summary .ce-trace-chevron {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ce-trace-chevron {
+    transition: transform 0.16s ease;
+  }
+
+  .ce-trace-details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .ce-trace-details:not([open])::details-content {
+    block-size: 0;
+  }
+}
+
+.ce-hover-peek {
+  position: fixed;
+  z-index: 60;
+  margin: 0;
+  inset: auto;
+  max-width: min(34rem, calc(100vw - 1.5rem));
+  pointer-events: auto;
+}
+
+.ce-hover-peek[popover]:is(:popover-open, .\:popover-open) {
+  display: block;
+}

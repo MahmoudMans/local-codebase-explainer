@@ -1,0 +1,51 @@
+/* Scoped styles for the native modal slide-over diagnostics drawer */
+
+dialog.ce-drawer {
+  inset: 0;
+  width: min(32rem, 100dvw);
+  max-width: 100dvw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--ce-border-subtle);
+  background: var(--ce-bg-surface);
+  color: var(--ce-ink-primary);
+  overflow: hidden;
+}
+
+dialog.ce-drawer:not([open]) {
+  display: none;
+}
+
+dialog.ce-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.ce-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.ce-drawer::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.ce-drawer[open] {
+    animation: ce-drawer-in 0.18s ease-out;
+  }
+}
+
+@keyframes ce-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

@@ -1,0 +1,60 @@
+export {
+  DEFAULT_MAX_UNCOMPRESSED_ZIP_BYTES,
+  ingestDirectoryHandle,
+  ingestSampleRepo,
+  ingestSnippet,
+  ingestZipArchive,
+  type IngestedRepo,
+  type ReadOnlyDirectoryHandle,
+  type ReadOnlyFileHandle,
+  type ReadOnlyFileLike,
+  type ZipIngestionOptions,
+} from './adapters';
+export {
+  DEFAULT_MAX_FILE_SIZE_KB,
+  countLines,
+  detectLanguageByExtension,
+  estimateIndexBudget,
+  filterRepoFiles,
+  getWasmGrammarForPath,
+  type FilterRepoFilesResult,
+  type IndexBudgetEstimate,
+  type IngestionFilterOptions,
+  type LargestFileEntry,
+  type SkippedFileEntry,
+} from './budget';
+export {
+  BINARY_EXTENSIONS,
+  DEFAULT_IGNORED_DIRS,
+  DEFAULT_LOCKFILES,
+  DEFAULT_NOISE_FILES,
+  createGitignoreMatcher,
+  getIgnoredDirectorySegment,
+  isBinaryBytes,
+  isBinaryExtension,
+  isBinaryText,
+  isGeneratedFile,
+  isIgnoredDirectoryName,
+  isLockfilePath,
+  isMinifiedFile,
+  isNoiseFilePath,
+  isTestFilePath,
+  parseGitignore,
+  type GitignoreRule,
+  type SkipReason,
+} from './filters';
+export {
+  computeIncrementalDiff,
+  computeRootFingerprint,
+  computeSha256Hex,
+  type IncrementalFileDiff,
+} from './hashing';
+export { detectMonorepoPackages, type MonorepoPackage } from './monorepo';
+export {
+  detectCommonRootFolder,
+  getBasename,
+  getDirname,
+  getExtension,
+  normalizeRepoPath,
+  stripCommonRootFolder,
+} from './paths';

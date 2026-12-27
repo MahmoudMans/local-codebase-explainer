@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg-canvas: var(--ce-bg-canvas);
+  --color-bg-surface: var(--ce-bg-surface);
+  --color-bg-elevated: var(--ce-bg-elevated);
+  --color-border-subtle: var(--ce-border-subtle);
+  --color-hairline: var(--ce-hairline);
+  --color-ink-primary: var(--ce-ink-primary);
+  --color-ink-secondary: var(--ce-ink-secondary);
+  --color-accent: var(--ce-accent);
+  --color-status-verified: var(--ce-status-verified);
+  --color-status-repaired: var(--ce-status-repaired);
+  --color-status-unverified: var(--ce-status-unverified);
+  --color-status-critical: var(--ce-status-critical);
+  --color-status-cycle: var(--ce-status-cycle);
+}
+
+:root {
+  color-scheme: light;
+  --ce-bg-canvas: #f9fafb;
+  --ce-bg-surface: #ffffff;
+  --ce-bg-elevated: #f3f4f6;
+  --ce-border-subtle: #d5dce6;
+  --ce-hairline: rgba(15, 23, 42, 0.08);
+  --ce-specular: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --ce-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --ce-shadow-popover: 0 10px 30px -10px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --ce-ink-primary: #0f172a;
+  --ce-ink-secondary: #475569;
+  --ce-accent: #1d4ed8;
+  --ce-status-verified: #065f46;
+  --ce-status-repaired: #92400e;
+  --ce-status-unverified: #475569;
+  --ce-status-critical: #b91c1c;
+  --ce-status-cycle: #9d174d;
+}
+
+.dark {
+  color-scheme: dark;
+  --ce-bg-canvas: #090c11;
+  --ce-bg-surface: #0e131b;
+  --ce-bg-elevated: #141b26;
+  --ce-border-subtle: #232b3a;
+  --ce-hairline: rgba(255, 255, 255, 0.06);
+  --ce-specular: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --ce-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --ce-shadow-popover: 0 14px 36px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --ce-ink-primary: #e6edf3;
+  --ce-ink-secondary: #9aa7bc;
+  --ce-accent: #60a5fa;
+  --ce-status-verified: #34d399;
+  --ce-status-repaired: #fbbf24;
+  --ce-status-unverified: #94a3b8;
+  --ce-status-critical: #f87171;
+  --ce-status-cycle: #f472b6;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--ce-bg-canvas);
+    color: var(--ce-ink-primary);
+  }
+}
+
+/* Suppress color/background transitions during synchronous Dark <-> Light flips
+   so buttons and tabs never flash inverted contrast against non-transitioning surfaces. */
+.ce-theme-switching *,
+.ce-theme-switching *::before,
+.ce-theme-switching *::after {
+  transition: none !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Elevated tonal surfaces (specular edge in dark, soft lift in light) */
+.ce-popover-surface {
+  border: 1px solid var(--ce-border-subtle);
+  background-color: var(--ce-bg-surface);
+  box-shadow: var(--ce-specular), var(--ce-shadow-popover);
+}
+
+.dark .ce-popover-surface {
+  background-color: var(--ce-bg-elevated);
+}
+
+.ce-toast-surface {
+  border: 1px solid var(--ce-border-subtle);
+  background-color: var(--ce-bg-surface);
+  box-shadow: var(--ce-specular), var(--ce-shadow-popover);
+}
+
+.dark .ce-toast-surface {
+  background-color: var(--ce-bg-elevated);
+}
+
+/* Smooth tab underline indicator (compositor transform/opacity, reduced-motion safe) */
+.ce-tab-indicator {
+  position: relative;
+  transition:
+    color 150ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ce-tab-indicator::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.25rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--ce-accent);
+  opacity: 0;
+  transform: scaleX(0.45);
+  transform-origin: center;
+}
+
+.ce-tab-indicator[aria-selected="true"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ce-tab-indicator::after {
+    transition:
+      opacity 150ms cubic-bezier(0.2, 0, 0, 1),
+      transform 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@media (forced-colors: active) {
+  .ce-tab-indicator::after {
+    background-color: CanvasText;
+  }
+}
+
+/* Compositor-only motion primitives — static under prefers-reduced-motion: reduce */
+@keyframes ce-float-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+    scale: 0.99;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes ce-drawer-slide {
+  from {
+    opacity: 0;
+    translate: 12px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes ce-toast-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes ce-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ce-float-in {
+    animation: ce-float-in 140ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .ce-drawer-slide {
+    animation: ce-drawer-slide 180ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .ce-toast-in {
+    animation: ce-toast-in 160ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .ce-skeleton-shimmer {
+    background-image: linear-gradient(
+      90deg,
+      var(--ce-bg-elevated) 25%,
+      var(--ce-hairline) 50%,
+      var(--ce-bg-elevated) 75%
+    );
+    background-size: 200% 100%;
+    animation: ce-skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-skeleton-shimmer {
+    background-color: var(--ce-bg-elevated);
+  }
+}
